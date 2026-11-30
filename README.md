@@ -12,6 +12,25 @@ Source: [QuyAnn/quick-project-switcher](https://github.com/QuyAnn/quick-project-
 - Centered popup in the current IDE window
 - If the project is already open, its existing window is focused instead of opening a duplicate
 
+
+## Screenshots
+
+The Search Projects button sits on the main toolbar, next to the project name and git branch:
+
+![Toolbar button next to the project name](screenshots/01-toolbar-dark.png)
+
+The centered popup lists the open project, Favorites, and Recent projects, including each project's git branch:
+
+![Centered popup with Favorite and Recent projects](screenshots/02-popup-list-dark.png)
+
+Typing a query such as `pay` filters the list by name, path, or branch:
+
+![Popup filtered by the query pay](screenshots/03-popup-filtered-light.png)
+
+Search Projects is also available from the File menu, with the Ctrl+Alt+P shortcut:
+
+![File menu entry and Ctrl+Alt+P shortcut](screenshots/04-file-menu-light.png)
+
 ## Requirements
 
 IntelliJ IDEA 2026.2 or later (build 262+). The plugin depends only on the IntelliJ Platform, so other IDEs on the same branch (PyCharm, WebStorm, GoLand, and similar) are supported as well.
