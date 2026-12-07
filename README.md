@@ -39,7 +39,7 @@ IntelliJ IDEA 2026.2 or later (build 262+). The plugin depends only on the Intel
 
 Once the plugin is approved on [JetBrains Marketplace](https://plugins.jetbrains.com/), open **Settings | Plugins | Marketplace**, search for **Quick Project Switcher**, and click **Install**.
 
-You can also install a local build from disk: **Settings | Plugins | gear icon | Install Plugin from Disk...**, then choose `build/distributions/quick-project-switcher-1.4.0.zip`.
+You can also install a local build from disk: **Settings | Plugins | gear icon | Install Plugin from Disk...**, then choose `build/distributions/quick-project-switcher-1.0.0.zip`.
 
 ## Usage
 
@@ -49,13 +49,13 @@ You can also install a local build from disk: **Settings | Plugins | gear icon |
 
 ## Build
 
-You need JDK 21 or later.
+You need JDK 25 or later to build (required by IntelliJ IDEA 2026.2+).
 
 ```bash
 ./gradlew buildPlugin
 ```
 
-The distribution zip is written to `build/distributions/quick-project-switcher-1.4.0.zip`.
+The distribution zip is written to `build/distributions/quick-project-switcher-1.0.0.zip`.
 
 To check binary compatibility with recent IntelliJ IDEA releases:
 

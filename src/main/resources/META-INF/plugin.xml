@@ -18,14 +18,14 @@
     ]]></description>
 
     <change-notes><![CDATA[
-        <h3>1.4.0</h3>
+        <h3>1.0.0</h3>
+        <p>Initial release.</p>
         <ul>
-          <li>First public release on JetBrains Marketplace as Quick Project Switcher</li>
-          <li>New plugin ID: io.github.quyann.quickprojectswitcher</li>
           <li>Search Favorite and Recent projects by name, path, or git branch</li>
-          <li>Toolbar button next to the project name, plus the Ctrl+Alt+P shortcut</li>
+          <li>Toolbar button next to the project name</li>
+          <li>Keyboard shortcut: Ctrl+Alt+P</li>
           <li>Centered popup in the current IDE window</li>
-          <li>Open projects off the EDT so the IDE does not freeze</li>
+          <li>Focuses the existing window if the project is already open</li>
         </ul>
     ]]></change-notes>
 

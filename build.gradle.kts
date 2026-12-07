@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "io.github.quyann.quickprojectswitcher"
-version = "1.4.0"
+version = "1.0.0"
 
 repositories {
     mavenCentral()
@@ -15,7 +15,7 @@ repositories {
 }
 
 kotlin {
-    jvmToolchain(21)
+    jvmToolchain(25)
 }
 
 dependencies {
@@ -44,14 +44,14 @@ intellijPlatform {
             <p>Works with IntelliJ IDEA 2026.2 or later, and with other IntelliJ Platform IDEs on the same branch.</p>
         """.trimIndent()
         changeNotes = """
-            <h3>1.4.0</h3>
+            <h3>1.0.0</h3>
+            <p>Initial release.</p>
             <ul>
-              <li>First public release on JetBrains Marketplace as Quick Project Switcher</li>
-              <li>New plugin ID: io.github.quyann.quickprojectswitcher</li>
               <li>Search Favorite and Recent projects by name, path, or git branch</li>
-              <li>Toolbar button next to the project name, plus the Ctrl+Alt+P shortcut</li>
+              <li>Toolbar button next to the project name</li>
+              <li>Keyboard shortcut: Ctrl+Alt+P</li>
               <li>Centered popup in the current IDE window</li>
-              <li>Open projects off the EDT so the IDE does not freeze</li>
+              <li>Focuses the existing window if the project is already open</li>
             </ul>
         """.trimIndent()
         ideaVersion {
@@ -69,7 +69,7 @@ intellijPlatform {
         ides {
             // Latest stable releases of the 2026.2 (sinceBuild) and 2026.3 lines.
             create(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdea, "2026.2.5")
-            create(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdea, "2026.3.0.1")
+            create(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdea, "2026.3.1")
         }
     }
 }

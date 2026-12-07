@@ -1,8 +1,5 @@
 package com.projectsearch
 
-import com.intellij.ide.RecentProjectsManager
-import com.intellij.ide.RecentProjectsManagerBase
-import com.intellij.ide.impl.OpenProjectTask
 import com.intellij.ide.impl.ProjectUtil
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.application.ModalityState
@@ -50,7 +47,7 @@ object ProjectOpener {
             return
         }
 
-        // Critical: never call openProjectSync / runBlocking / modal-progress on the EDT.
+        // Critical: never call open/runBlocking/modal-progress on the EDT.
         // Wait until search popup modality is gone, then open on a pooled (background) thread.
         app.invokeLater({
             app.executeOnPooledThread {
@@ -66,25 +63,10 @@ object ProjectOpener {
     }
 
     private fun openOnBackground(pathObj: Path, normalized: String) {
-        val base = RecentProjectsManager.getInstance() as? RecentProjectsManagerBase
-        if (base != null) {
-            // Permitted off-EDT. On EDT this freezes IU-263 via runBlockingCancellable.
-            base.openProjectSync(pathObj)
-            return
+        // Public, non-deprecated API available on 2026.2 and 2026.3.
+        // Safe off the EDT: this call blocks the pooled thread, never the UI thread.
+        if (ProjectUtil.openOrImport(pathObj, null, true) == null) {
+            log.warn("Project was not opened: $normalized")
         }
-
-        ApplicationManager.getApplication().invokeLater({
-            try {
-                @Suppress("DEPRECATION")
-                val task = OpenProjectTask.build().withForceOpenInNewFrame(true)
-                ProjectUtil.openOrImport(pathObj, task)
-            } catch (t: Throwable) {
-                try {
-                    ProjectUtil.openOrImport(normalized, null, false)
-                } catch (t2: Throwable) {
-                    log.error("ProjectUtil open failed: $normalized", t2)
-                }
-            }
-        }, ModalityState.nonModal())
     }
 }

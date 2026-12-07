@@ -1,7 +1,6 @@
 package com.projectsearch
 
 import com.intellij.icons.AllIcons
-import com.intellij.ide.RecentProjectIconHelper
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.project.ProjectManager
 import com.intellij.openapi.ui.popup.JBPopup
@@ -33,7 +32,6 @@ import java.awt.event.KeyAdapter
 import java.awt.event.KeyEvent
 import java.awt.event.MouseAdapter
 import java.awt.event.MouseEvent
-import java.nio.file.Files
 import java.nio.file.Path
 import javax.swing.Icon
 import javax.swing.JComponent
@@ -55,11 +53,6 @@ class ProjectSearchPopup(private val project: Project? = null) {
     private var popup: JBPopup? = null
     private var query: String = ""
     private val iconCache = HashMap<String, Icon>()
-    private val iconHelper: RecentProjectIconHelper? = try {
-        RecentProjectIconHelper()
-    } catch (_: Throwable) {
-        null
-    }
 
     // ---------------------------------------------------------------- data
 
@@ -271,13 +264,7 @@ class ProjectSearchPopup(private val project: Project? = null) {
     }
 
     private fun projectIcon(e: ProjectEntry): Icon = iconCache.getOrPut(e.path) {
-        val size = 24
-        val fromIde = try {
-            iconHelper?.getProjectIcon(Path.of(e.path), Files.exists(Path.of(e.path)), size, e.name)
-        } catch (_: Throwable) {
-            null
-        }
-        fromIde ?: BadgeIcon(initials(e.name), badgeColor(e.name), size)
+        BadgeIcon(initials(e.name), badgeColor(e.name), 24)
     }
 
     // ---------------------------------------------------------------- renderer
