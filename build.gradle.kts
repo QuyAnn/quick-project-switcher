@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "io.github.quyann.quickprojectswitcher"
-version = "1.0.0"
+version = "1.0.1"
 
 repositories {
     mavenCentral()
@@ -44,15 +44,8 @@ intellijPlatform {
             <p>Works with IntelliJ IDEA 2026.2 or later, and with other IntelliJ Platform IDEs on the same branch.</p>
         """.trimIndent()
         changeNotes = """
-            <h3>1.0.0</h3>
-            <p>Initial release.</p>
-            <ul>
-              <li>Search Favorite and Recent projects by name, path, or git branch</li>
-              <li>Toolbar button next to the project name</li>
-              <li>Keyboard shortcut: Ctrl+Alt+P</li>
-              <li>Centered popup in the current IDE window</li>
-              <li>Focuses the existing window if the project is already open</li>
-            </ul>
+            <h3>1.0.1</h3>
+            <p>Updated plugin icon.</p>
         """.trimIndent()
         ideaVersion {
             sinceBuild = "262"

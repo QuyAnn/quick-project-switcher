@@ -1,7 +1,41 @@
-<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <g transform="translate(2 2) scale(2.25)">
-    <path d="M6 12.5H2.5C1.948 12.5 1.5 12.052 1.5 11.5V3.5C1.5 2.948 1.948 2.5 2.5 2.5H5.3L6.8 4H12.5C13.052 4 13.5 4.448 13.5 5V6" stroke="#6C707E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="10" cy="10" r="2.9" stroke="#6C707E" stroke-width="1.2"/>
-    <path d="M12.2 12.2L14.5 14.5" stroke="#6C707E" stroke-width="1.2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40">
+  <defs>
+    <linearGradient id="blueFrame" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#28E8F7"/><stop offset="1" stop-color="#2465F5"/>
+    </linearGradient>
+    <linearGradient id="blueBody" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#16376E"/><stop offset="1" stop-color="#091A50"/>
+    </linearGradient>
+    <linearGradient id="violetFrame" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#E878FF"/><stop offset="0.55" stop-color="#A04DF4"/><stop offset="1" stop-color="#F12ADD"/>
+    </linearGradient>
+    <linearGradient id="violetBody" x2="0" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#30216E"/><stop offset="1" stop-color="#22104A"/>
+    </linearGradient>
+    <linearGradient id="blueArrow" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#DBFFFF"/><stop offset="0.65" stop-color="#48E1F5"/><stop offset="1" stop-color="#04B4EF"/>
+    </linearGradient>
+    <linearGradient id="pinkArrow" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+      <stop stop-color="#FFDAFE"/><stop offset="0.55" stop-color="#F17BF6"/><stop offset="1" stop-color="#B04BF0"/>
+    </linearGradient>
+  </defs>
+  <!-- Rear project window -->
+  <g id="rear-window">
+    <rect x="2.5" y="6.5" width="23.2" height="16.7" rx="3" fill="url(#blueBody)" stroke="url(#blueFrame)" stroke-width="0.85"/>
+    <path d="M5.5 6.5H22.7Q25.7 6.5 25.7 9.5V10.7H2.5V9.5Q2.5 6.5 5.5 6.5Z" fill="url(#blueFrame)"/>
+    <g fill="#C8F7FF"><circle cx="5.9" cy="8.7" r="0.67"/><circle cx="8.05" cy="8.7" r="0.67"/><circle cx="10.2" cy="8.7" r="0.67"/></g>
+    <path d="M5.4 13.6H8.4M5.4 16.2H8.4M5.4 18.8H8.4" stroke="#709BEA" stroke-width="1.05" stroke-linecap="round" opacity="0.85"/>
+    <path d="M11.2 13.8Q11.2 12.6 12.4 12.6H14.5Q15.1 12.6 15.6 13.3L16.1 14H20.1Q21.4 14 21.4 15.3V18.8Q21.4 20 20.2 20H12.4Q11.2 20 11.2 18.8Z" fill="url(#blueFrame)"/>
   </g>
+  <!-- Front project window -->
+  <g id="front-window">
+    <rect x="14.3" y="18.8" width="23.2" height="16.7" rx="3" fill="url(#violetBody)" stroke="url(#violetFrame)" stroke-width="0.85"/>
+    <path d="M17.3 18.8H34.5Q37.5 18.8 37.5 21.8V23H14.3V21.8Q14.3 18.8 17.3 18.8Z" fill="url(#violetFrame)"/>
+    <g fill="#FCE3FF"><circle cx="17.7" cy="21" r="0.67"/><circle cx="19.85" cy="21" r="0.67"/><circle cx="22" cy="21" r="0.67"/></g>
+    <path d="M17.5 25.9H20.5M17.5 28.5H20.5M17.5 31.1H20.5" stroke="#A495EE" stroke-width="1.05" stroke-linecap="round" opacity="0.85"/>
+    <path d="M25.1 26.1Q25.1 24.9 26.3 24.9H28.4Q29 24.9 29.5 25.6L30 26.3H34Q35.3 26.3 35.3 27.6V31.1Q35.3 32.3 34.1 32.3H26.3Q25.1 32.3 25.1 31.1Z" fill="url(#violetFrame)"/>
+  </g>
+  <!-- Interlocking curved swap arrows, drawn above both windows -->
+  <path id="forward-arrow" d="M11.8 22.3C12.6 16.9 17 13.8 23.4 13.6L23.4 11.9Q23.4 11.4 23.9 11.7L28.5 15.1Q29 15.5 28.5 15.9L23.9 19.2Q23.4 19.5 23.4 19V17.4C18.5 17.1 14.6 19.1 11.8 22.3Z" fill="url(#blueArrow)" stroke="#A2F4FF" stroke-width="0.35" stroke-linejoin="round"/>
+  <path id="back-arrow" d="M24 22.6C23.1 27.6 18.8 30.3 13.5 30.3L13.5 32Q13.5 32.5 13 32.2L8.4 28.8Q7.9 28.4 8.4 28L13 24.7Q13.5 24.4 13.5 24.9V26.5C17.8 26.8 21.4 25.4 24 22.6Z" fill="url(#pinkArrow)" stroke="#F6C3FF" stroke-width="0.35" stroke-linejoin="round"/>
 </svg>
